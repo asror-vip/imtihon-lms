@@ -1,4 +1,4 @@
-import { createAdminSchema, updateAdminSchema, createTeacherSchema, updateTeacherSchema, createAssistantSchema, updateAssistantSchema, createCategorySchema, updateCategorySchema, createCourseSchema, updateCourseSchema, createSectionSchema, updateSectionSchema, createLessonSchema, updateLessonSchema, loginSchema } from "../utils/validation.js"
+import { createAdminSchema, updateAdminSchema, createTeacherSchema, updateTeacherSchema, createAssistantSchema, updateAssistantSchema, createCategorySchema, updateCategorySchema, createCourseSchema, updateCourseSchema, createSectionSchema, updateSectionSchema, createLessonSchema, updateLessonSchema, loginSchema, registerSchema, verifyOtpSchema, resendOtpSchema, forgotPasswordSchema, resetPasswordSchema, refreshTokenSchema, createStudentSchema, updateStudentSchema, updateProfileSchema, createLessonFileSchema, updateLessonFileSchema, createHomeworkSchema, updateHomeworkSchema, submitHomeworkSchema, checkSubmissionSchema, createExamSchema, updateExamSchema, submitExamSchema } from "../utils/validation.js"
 
 export default {
     createAdmin: (req, res, next) => {
@@ -171,6 +171,222 @@ export default {
 
     login: (req, res, next) => {
         const { error } = loginSchema.validate(req.body)
+        if (error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+
+        return next()
+    },
+
+    register: (req, res, next) => {
+        const { error } = registerSchema.validate(req.body)
+        if (error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+
+        return next()
+    },
+
+    verifyOtp: (req, res, next) => {
+        const { error } = verifyOtpSchema.validate(req.body)
+        if (error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+
+        return next()
+    },
+
+    resendOtp: (req, res, next) => {
+        const { error } = resendOtpSchema.validate(req.body)
+        if (error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+
+        return next()
+    },
+
+    forgotPassword: (req, res, next) => {
+        const { error } = forgotPasswordSchema.validate(req.body)
+        if (error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+
+        return next()
+    },
+
+    resetPassword: (req, res, next) => {
+        const { error } = resetPasswordSchema.validate(req.body)
+        if (error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+
+        return next()
+    },
+
+    refreshToken: (req, res, next) => {
+        const { error } = refreshTokenSchema.validate(req.body)
+        if (error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+
+        return next()
+    },
+
+    createStudent: (req, res, next) => {
+        const { error } = createStudentSchema.validate(req.body)
+        if (error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+
+        return next()
+    },
+
+    updateStudent: (req, res, next) => {
+        const { error } = updateStudentSchema.validate(req.body)
+        if (error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+
+        return next()
+    },
+
+    updateProfile: (req, res, next) => {
+        const { error } = updateProfileSchema.validate(req.body)
+        if (error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+
+        return next()
+    },
+
+    createLessonFile: (req, res, next) => {
+        const { error } = createLessonFileSchema.validate(req.body)
+        if (error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+
+        return next()
+    },
+
+    updateLessonFile: (req, res, next) => {
+        const { error } = updateLessonFileSchema.validate(req.body)
+        if (error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+
+        return next()
+    },
+
+    createHomework: (req, res, next) => {
+        const { error } = createHomeworkSchema.validate(req.body)
+        if (error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+
+        return next()
+    },
+
+    updateHomework: (req, res, next) => {
+        const { error } = updateHomeworkSchema.validate(req.body)
+        if (error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+
+        return next()
+    },
+
+    submitHomework: (req, res, next) => {
+        const { error } = submitHomeworkSchema.validate(req.body)
+        if (error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+
+        return next()
+    },
+
+    checkSubmission: (req, res, next) => {
+        const { error } = checkSubmissionSchema.validate(req.body)
+        if (error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+
+        return next()
+    },
+
+    createExam: (req, res, next) => {
+        const { error } = createExamSchema.validate(req.body)
+        if (error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+
+        return next()
+    },
+
+    updateExam: (req, res, next) => {
+        const { error } = updateExamSchema.validate(req.body)
+        if (error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+
+        return next()
+    },
+
+    submitExam: (req, res, next) => {
+        const { error } = submitExamSchema.validate(req.body)
         if (error) {
             return res.status(400).json({
                 status: 400,
